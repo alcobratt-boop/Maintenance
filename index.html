@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق صيانة سيارات احترافي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background-color: #f0f2f5;
+        }
+        .card {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+        .lang-btn {
+            width: 40px;
+            height: 25px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-left: 5px;
+            border: 1px solid #ccc;
+        }
+        .vehicle-img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+        .date-output {
+            font-weight: bold;
+            color: #1f2937;
+        }
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- أزرار اللغة -->
+    <div class="flex justify-end mb-4">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg" class="lang-btn" onclick="setLang('ar')" title="العربية">
+        <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" class="lang-btn" onclick="setLang('en')" title="English">
+    </div>
+
+    <!-- قسم بيانات السيارة -->
+    <div class="card">
+        <h2 class="section-title" id="car-title">بيانات السيارة</h2>
+        <label id="car-type-label">نوع السيارة:</label>
+        <select id="car-type" class="border p-2 rounded w-full mb-3">
+            <option value="">اختر نوع السيارة</option>
+            <option value="تويوتا">تويوتا</option>
+            <option value="نيسان">نيسان</option>
+            <option value="مرسيدس">مرسيدس</option>
+            <option value="BMW">BMW</option>
+            <option value="هوندا">هوندا</option>
+            <option value="فورد">فورد</option>
+        </select>
+
+        <label id="car-plate-label">رقم اللوحة:</label>
+        <input type="text" id="car-plate" class="border p-2 rounded w-full mb-3">
+
+        <label id="car-km-label">الكيلومترات قبل الصيانة:</label>
+        <input type="number" id="car-km" class="border p-2 rounded w-full mb-3">
+
+        <img id="car-img" class="vehicle-img" src="" alt="صورة السيارة">
+    </div>
+
+    <!-- قسم الصيانة -->
+    <div class="card">
+        <h2 class="section-title" id="service-title">الصيانة القادمة</h2>
+        <label id="tire-date-label">تاريخ تغيير السفايف:</label>
+        <input type="date" id="tire-date" class="border p-2 rounded w-full mb-3">
+        <div>تاريخ التغيير القادم: <span class="date-output" id="tire-next"></span></div>
+
+        <label id="rim-date-label">تاريخ تغيير الإطارات:</label>
+        <input type="date" id="rim-date" class="border p-2 rounded w-full mb-3">
+        <div>تاريخ التغيير القادم: <span class="date-output" id="rim-next"></span></div>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            if(lang === 'en') {
+                document.getElementById('car-title').innerText = "Car Info";
+                document.getElementById('car-type-label').innerText = "Car Type:";
+                document.getElementById('car-plate-label').innerText = "Plate Number:";
+                document.getElementById('car-km-label').innerText = "Kilometers Before Service:";
+                document.getElementById('service-title').innerText = "Upcoming Maintenance";
+                document.getElementById('tire-date-label').innerText = "Tire Change Date:";
+                document.getElementById('rim-date-label').innerText = "Rim Change Date:";
+            } else {
+                document.getElementById('car-title').innerText = "بيانات السيارة";
+                document.getElementById('car-type-label').innerText = "نوع السيارة:";
+                document.getElementById('car-plate-label').innerText = "رقم اللوحة:";
+                document.getElementById('car-km-label').innerText = "الكيلومترات قبل الصيانة:";
+                document.getElementById('service-title').innerText = "الصيانة القادمة";
+                document.getElementById('tire-date-label').innerText = "تاريخ تغيير السفايف:";
+                document.getElementById('rim-date-label').innerText = "تاريخ تغيير الإطارات:";
+            }
+        }
+
+        document.getElementById('car-type').addEventListener('change', function() {
+            const car = this.value;
+            let imgSrc = '';
+            switch(car) {
+                case 'تويوتا': imgSrc='https://cdn.pixabay.com/photo/2016/01/19/15/05/car-1149990_1280.jpg'; break;
+                case 'نيسان': imgSrc='https://cdn.pixabay.com/photo/2017/03/27/14/56/nissan-2179256_1280.jpg'; break;
+                case 'مرسيدس': imgSrc='https://cdn.pixabay.com/photo/2016/03/31/20/11/mercedes-1299992_1280.jpg'; break;
+                case 'BMW': imgSrc='https://cdn.pixabay.com/photo/2015/01/19/13/51/bmw-604434_1280.jpg'; break;
+                case 'هوندا': imgSrc='https://cdn.pixabay.com/photo/2015/01/19/13/51/honda-604432_1280.jpg'; break;
+                case 'فورد': imgSrc='https://cdn.pixabay.com/photo/2016/03/27/21/16/ford-1287760_1280.jpg'; break;
+                default: imgSrc=''; break;
+            }
+            document.getElementById('car-img').src = imgSrc;
+        });
+
+        document.getElementById('tire-date').addEventListener('change', function() {
+            const date = new Date(this.value);
+            if(date != "Invalid Date") {
+                date.setMonth(date.getMonth() + 6);
+                document.getElementById('tire-next').innerText = date.toISOString().split('T')[0];
+            }
+        });
+
+        document.getElementById('rim-date').addEventListener('change', function() {
+            const date = new Date(this.value);
+            if(date != "Invalid Date") {
+                date.setFullYear(date.getFullYear() + 1);
+                document.getElementById('rim-next').innerText = date.toISOString().split('T')[0];
+            }
+        });
+    </script>
+
+</body>
+</html>
